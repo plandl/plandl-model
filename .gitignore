@@ -1,0 +1,17 @@
+.venv*/
+node_modules/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Generated data, models and runs are never committed
+/data/
+/runs/
+/models/
+/.hf/
+/.soup/
+/.soup-tokenized/
+*.safetensors
+*.gguf
+*.npz

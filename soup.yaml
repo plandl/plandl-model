@@ -1,0 +1,40 @@
+# The trial: a small text model learns to write PlanDL from briefs, on a Mac with 16 GB of memory.
+# It proves the pipeline from data to score. It is not meant to give a useful model.
+#   python -m plandl_model.dataset --out data/trial
+#   soup train --config soup.yaml
+base: mlx-community/Qwen3-0.6B-bf16
+task: sft
+backend: mlx
+modality: text
+
+data:
+  train: ./data/trial/train.jsonl
+  format: chatml
+  val_split: 0.02
+  max_length: 2048
+
+training:
+  epochs: 1
+  lr: 2e-4
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  warmup_ratio: 0.05
+  gradient_checkpointing: true
+  quantization: none
+  save_steps: 200
+  logging_steps: 10
+  eval_steps: 100
+  lora:
+    r: 32
+    alpha: 64
+    dropout: 0.0
+    target_modules:
+      - self_attn.q_proj
+      - self_attn.k_proj
+      - self_attn.v_proj
+      - self_attn.o_proj
+      - mlp.gate_proj
+      - mlp.up_proj
+      - mlp.down_proj
+
+output: ./runs/trial

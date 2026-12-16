@@ -1,0 +1,30 @@
+# DRAFT for the pilot in docs/plan.md. Not run on a GPU or with a real model. What was run: these settings with a tiny
+# random Qwen3.5 model and six rows, which shows that Soup 0.78.1 accepts them and trains, and nothing about the result.
+#   python -m plandl_model.dataset --out data/pilot --train 20000 --val 200 --test 500 --pictures
+base: Qwen/Qwen3.5-4B
+task: sft
+backend: transformers
+modality: vision
+
+data:
+  train: ./data/pilot/train.pictures.jsonl
+  format: llava
+  image_dir: ./data/pilot/pictures
+  val_split: 0.01
+  max_length: 4096
+
+training:
+  epochs: 1
+  lr: 1e-4
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  gradient_checkpointing: true  # off by default for pictures
+  quantization: none
+  logging_steps: 10
+  lora:
+    r: 32
+    alpha: 64
+    # Three of four layers in Qwen3.5 have linear attention, with other names. Soup's "auto" covers attention only.
+    target_modules: [q_proj, k_proj, v_proj, o_proj, in_proj_qkv, out_proj, gate_proj, up_proj, down_proj]
+
+output: ./runs/pilot

@@ -1,0 +1,13 @@
+{
+  "name": "plandl-model-judge",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The PlanDL checker and renderer that plandl-model generates data and scores plans with",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@plandl/core": "0.9.0",
+    "@plandl/svg": "0.9.0",
+    "plandl": "0.9.0"
+  }
+}
